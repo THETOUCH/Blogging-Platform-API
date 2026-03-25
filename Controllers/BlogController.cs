@@ -13,17 +13,10 @@ namespace Blogging_Platform_API.Controllers
 
         [HttpGet]
         [Route("posts")]
-        public async Task<ActionResult<List<BlogPost>>> GetAllBlogPosts()
+        public async Task<ActionResult<List<BlogPost>>> GetAllBlogPosts([FromQuery] string? term)
         {
-            IEnumerable<BlogPost> enumerable = await blogService.GetAllBlogPosts();
-            if (enumerable != null)
-            {
-                return Ok(enumerable.ToList());
-            }
-            else
-            {
-                return NotFound();
-            }
+            IEnumerable<BlogPost> enumerable = await blogService.GetAllBlogPosts(term);
+            return Ok(enumerable);
         }
 
         [HttpGet]

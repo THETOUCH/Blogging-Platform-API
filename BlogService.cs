@@ -9,7 +9,20 @@ namespace Blogging_Platform_API
             db = context;
         }
 
-        public async Task<IEnumerable<BlogPost>> GetAllBlogPosts() => await db.BlogPosts.ToListAsync();
+        public async Task<IEnumerable<BlogPost>> GetAllBlogPosts(string? term)
+        {
+            if (term != null)
+            {
+                return await db.BlogPosts.Where(post =>
+                    post.title != null && post.title.Contains(term) ||
+                    post.content != null && post.content.Contains(term) ||
+                    post.category != null && post.category.Contains(term) ||
+                    post.tags != null && post.tags.Any(tag => tag != null && tag.Contains(term))
+                ).ToListAsync();
+            }
+            return await db.BlogPosts.ToListAsync();
+        }
+
 
         public async Task<BlogPost?> GetBlogPost(int id) => await db.BlogPosts.FirstOrDefaultAsync(post => post.id == id);
 
